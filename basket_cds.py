@@ -188,7 +188,7 @@ def bootstrap_hazard_from_cds(
         def par_spread_given_lambda(lam: float) -> float:
             hazard_trial = hazard.copy()
             hazard_trial[k] = lam
-            curve = HazardCurve(seg_end=seg_end[: k + 1], hazard=hazard_trial[: k + 1])
+            curve = HazardCurve(segments_end=seg_end[: k + 1], hazard=hazard_trial[: k + 1])
             S = curve.survival(pay_times)
             return cds_par_spread_from_survival(S, pay_times, df, recovery)
 
